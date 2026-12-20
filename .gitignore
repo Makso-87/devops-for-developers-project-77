@@ -1,0 +1,8 @@
+.idea
+/.terraform/
+/terraform/**/secret.*
+*.tfstate
+*.tfstate.*
+*.backup
+backend.hcl
+ansible/.vault-password

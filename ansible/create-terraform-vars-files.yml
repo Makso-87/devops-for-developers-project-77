@@ -1,0 +1,20 @@
+- name: Подготовка конфигурации Terraform
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars_files:
+    - backend-secrets.yml
+
+  tasks:
+    - name: Генерация файлов Terraform
+      ansible.builtin.template:
+        src: "{{ item }}.j2"
+        dest: "../terraform/{{ item }}"
+        mode: "0600"
+      loop:
+        - secret.auto.tfvars
+        - backend.hcl
+      no_log: true
+      tags:
+        - terraform_secrets
