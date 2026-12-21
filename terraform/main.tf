@@ -7,14 +7,8 @@ terraform {
   required_version = ">= 1.11"
 }
 
-// Terraform должен знать ключ, для выполнения команд по API
-
-// Определение переменной, которую нужно будет задать
-variable "yc_token" {
-  sensitive: true
-  }
-
 provider "yandex" {
-  zone  = "ru-central1-a"
-  token = var.yc_token
+  zone  = "ru-central1-d"
+  token = var.yc_iam_token
+  folder_id = var.folder_id
 }

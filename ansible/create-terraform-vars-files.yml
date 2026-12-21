@@ -12,6 +12,7 @@
         src: "{{ item }}.j2"
         dest: "../terraform/{{ item }}"
         mode: "0600"
+        force: true
       loop:
         - secret.auto.tfvars
         - backend.hcl
