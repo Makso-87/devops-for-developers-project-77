@@ -14,6 +14,7 @@ datadog_apm_instrumentation_enabled: host
 datadog_ssi_script_dir: /opt/datadog-ssi
 datadog_agent_major_version: 7
 datadog_config:
+  hostname: "{{ inventory_hostname }}"
   # Управление логами: автоматический сбор логов из всех процессов
   logs_enabled: true
   logs_config:
@@ -21,13 +22,15 @@ datadog_config:
   apm_config:
     enabled: true
   tags:
-    - "project:hexlet-project-76"
+    - "project:hexlet-project-77"
     - "env:production"
 datadog_checks:
   http_check:
     init_config: {}
     instances:
       - name: redmine_health_check
-        url: http://127.0.0.1:3000/
+        url: "http://127.0.0.1:{{ redmine_port }}/login"
         timeout: 5
         method: GET
+        tags:
+          - "app:redmine"

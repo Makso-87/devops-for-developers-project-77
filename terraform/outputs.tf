@@ -35,5 +35,5 @@ output "webservers" {
 }
 
 output "datadog_monitor_id" {
-  value = datadog_synthetics_test.redmine_availability.monitor_id
+  value = datadog_monitor.HTTP_check_for_hostname.id
 }
