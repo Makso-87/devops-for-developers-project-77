@@ -1,0 +1,14 @@
+services:
+  redmine:
+    image: redmine:7
+    restart: always
+    ports:
+      - ${APP_PORT}:3000
+    environment:
+      REDMINE_DB_PORT: ${DATABASE_PORT}
+      REDMINE_DB_POSTGRES: ${DATABASE_HOST}
+      REDMINE_DB_USERNAME: ${DATABASE_USERNAME}
+      REDMINE_DB_PASSWORD: ${DATABASE_PASSWORD}
+      REDMINE_DB_DATABASE: ${DATABASE_NAME}
+    labels:
+      appRelease: ${APP_RELEASE}

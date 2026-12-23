@@ -1,0 +1,4 @@
+[webservers]
+{% for server_name, server_ip in terraform_outputs.webservers.value.items() %}
+{{ server_name }} ansible_host={{ server_ip }} ansible_user={{ active_user }}
+{% endfor %}

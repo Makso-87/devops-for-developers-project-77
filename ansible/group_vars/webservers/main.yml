@@ -1,0 +1,8 @@
+# Переменные для запуска приложения
+redmine_port: 3000
+redmine_version: 7
+pip_install_packages: [docker]
+project_files: [ 'compose.yml', '../Makefile' ]
+project_directory: /srv/project
+app_release: release-1
+app_url: https://maksodas.ru

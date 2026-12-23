@@ -7,9 +7,25 @@
 Учебный проект Хекслета: https://ru.hexlet.io/programs/devops-for-developers
 Как это должно работать: https://asciinema.org/a/aeg7afREm5TJHn9PT0S465lEa
 
+## Развёрнутое приложение
+https://maksodas.ru/
+
 ## Стек
 
-- Инструменты
+- Terraform
+- Ansible
+- Docker
+- Make
+
+## Требования к системе
+
+Необходимы установленные программы:
+- ОС Ubuntu 24 или выше
+- Terraform версии 1.17 или выше
+- Ansible версии 2 и выше
+- Docker с Compose версии 2 и выше
+- Make версии 4 и выше
+- CLI Yandex Cloud версии 1 и выше
 
 ## Установка
 
@@ -19,6 +35,74 @@
 git clone https://github.com/Makso-87/devops-for-developers-project-77.git
 cd devops-for-developers-project-77
 ```
+
+## Команды
+
+#### Установка зависимостей  
+```bash
+make install-deps
+```
+#### Запуск приложения локально
+```bash
+make run
+```
+#### Обновление токена Yandex Cloud
+```bash
+make token
+```
+#### Генерация файлов с переменными Terraform
+```bash
+make gen-tf-vars
+```
+#### Инициализация Terraform
+```bash
+make tf-init
+```
+#### Подготовка плана Terraform
+```bash
+make tf-plan
+```
+#### Применение плана Terraform и создание инфраструктуры в облаке Yandex Cloud
+```bash
+make tf-apply
+```
+#### Подготовка данных для Ansible на основе созданной Terraform инфраструктуры
+```bash
+make data-deploy
+```
+#### Установка на серверах компонентов, необходимых для запуска приложения  
+```bash
+make prepare
+```
+#### Развертывание и запуск приложения на серверах
+```bash
+make deploy
+```
+#### Проверка работоспособности приложения снаружи через http
+```bash
+make check <APP_URL>
+```
+#### Шифрование файлов, по умолчанию шифрует все файлы по адресу ./ansible/host_vars/localhost/*.yml, принимает произвольный адрес в ARGS
+```bash
+make encrypt-vars
+```
+###### Пример с аргументами
+```bash
+make encrypt-vars ARGS='./ansible/group_vars/all/vault.yml'
+```
+#### Расшифровка файлов, по умолчанию дешифрует все файлы по адресу ./ansible/host_vars/localhost/*.yml, принимает произвольный адрес в ARGS
+```bash
+make decrypt-vars
+```
+###### Пример с аргументами
+```bash
+make decrypt-vars ARGS='./ansible/group_vars/all/vault.yml'
+```
+#### Редактирование зашифрованного файла vault.yml
+```bash
+make edit-vault
+```
+
 
 ## Использование
 

@@ -1,0 +1,36 @@
+- name: Генерация конфигурации Ansible
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Получение outputs Terraform
+      ansible.builtin.command:
+        cmd: terraform output -json
+        chdir: "../terraform"
+      register: terraform_output_result
+      changed_when: false
+      no_log: true
+
+    - name: Преобразование JSON
+      ansible.builtin.set_fact:
+        terraform_outputs: "{{ terraform_output_result.stdout | from_json }}"
+      no_log: true
+
+    - name: Генерация inventory
+      ansible.builtin.template:
+        src: inventory.ini.j2
+        dest: "{{ playbook_dir }}/inventory.ini"
+        mode: "0600"
+
+    - name: Генерация переменных базы данных
+      ansible.builtin.copy:
+        dest: "./group_vars/webservers/data-base.yml"
+        content: "{{ infrastructure_vars | to_nice_yaml }}"
+        mode: "0600"
+      vars:
+        infrastructure_vars:
+          database_host: "{{ terraform_outputs.database_host.value }}"
+          database_port: "{{ terraform_outputs.database_port.value }}"
+          database_name: "{{ terraform_outputs.database_name.value }}"
+          database_username: "{{ terraform_outputs.database_username.value }}"

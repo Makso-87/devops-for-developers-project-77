@@ -5,6 +5,11 @@ variable "yc_iam_token" {
 variable "folder_id" {}
 variable "vm_image_id" {}
 
+variable "user" {
+  description = "Основной пользователь"
+  type        = string
+}
+
 variable "vm_user" {
   description = "Логин пользователя, создаваемого в ВМ"
   type        = string

@@ -6,3 +6,4 @@
 *.backup
 backend.hcl
 ansible/.vault-password
+ansible/inventory.ini

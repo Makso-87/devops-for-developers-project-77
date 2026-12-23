@@ -1,3 +1,11 @@
+resource "yandex_vpc_address" "terraform-project-balancer-ip" {
+  name = "terraform-project-balancer-ip"
+
+  external_ipv4_address {
+    zone_id = "ru-central1-d"
+  }
+}
+
 resource "yandex_alb_backend_group" "terraform-project-backend-group" {
   name = "terraform-project-backend-group"
   description = "Группа бекэндов балансировщика нагрузки проекта на Terraform"
@@ -30,6 +38,9 @@ resource "yandex_alb_virtual_host" "terraform-project-virtual-host" {
   route {
     name = "http-virtual-route"
     http_route {
+      http_match {
+        path { prefix = "/" }
+      }
       http_route_action {
         backend_group_id = yandex_alb_backend_group.terraform-project-backend-group.id
       }
@@ -54,7 +65,9 @@ resource "yandex_alb_load_balancer" "application-load-balancer" {
     name = "http-listener"
     endpoint {
       address {
-        external_ipv4_address {}
+        external_ipv4_address {
+           address = yandex_vpc_address.terraform-project-balancer-ip.external_ipv4_address[0].address
+        }
       }
       ports = [80]
     }
@@ -65,18 +78,25 @@ resource "yandex_alb_load_balancer" "application-load-balancer" {
     }
   }
 
-  # listener {
-  #   name = "https-listener"
-  #   endpoint {
-  #     address {
-  #       external_ipv4_address {}
-  #     }
-  #     ports = [443]
-  #   }
-  #   http {
-  #     handler {
-  #       http_router_id = yandex_alb_http_router.terraform-project-virtual-router.id
-  #     }
-  #   }
-  # }
+  listener {
+    name = "https-listener"
+    endpoint {
+      address {
+        external_ipv4_address {
+           address = yandex_vpc_address.terraform-project-balancer-ip.external_ipv4_address[0].address
+        }
+      }
+      ports = [443]
+    }
+
+    tls {
+      default_handler {
+        certificate_ids = [data.yandex_cm_certificate.maksodas-cert.id]
+        http_handler {
+          http_router_id = yandex_alb_http_router.terraform-project-virtual-router.id
+        }
+      }
+    }
+
+  }
 }

@@ -1,0 +1,6 @@
+bucket: "{{ vault_bucket }}"
+access_key: "{{ vault_access_key }}"
+secret_key: "{{ vault_secret_key }}"
+yc_iam_token: "{{ vault_yc_iam_token }}"
+database_password: "{{ vault_database_password }}"
+active_user: makso

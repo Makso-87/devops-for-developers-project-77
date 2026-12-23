@@ -1,0 +1,98 @@
+- hosts: all
+
+  roles:
+    - name: Установка менеджера пактов pip
+      role: geerlingguy.pip
+      become: true
+      tags: setup
+
+    - name: Установка Docker
+      role: geerlingguy.docker
+      become: true
+      tags: setup
+
+#    - name: Установка Datadog agent (сервис мониторинга)
+#      role: datadog.dd.agent
+#      become: true
+#      when: "'webservers' in group_names"
+#      tags: setup
+
+  pre_tasks:
+    - name: Обновление кеша APT
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+      become: true
+      when: ansible_facts.os_family == "Debian"
+      tags: setup
+
+  tasks:
+    - name: Добавление пользователя
+      ansible.builtin.user:
+        name: "{{ active_user }}"
+      become: true
+      tags: setup
+
+    - name: Создание папки приложения
+      ansible.builtin.file:
+        path: "{{ project_directory }}"
+        state: directory
+        owner: "{{ active_user }}"
+      become: true
+      tags: deploy
+
+    - name: Копирование файлов
+      ansible.builtin.template:
+        src: "{{ item }}"
+        dest: "{{ project_directory }}/{{ item }}"
+      loop: "{{ project_files }}"
+      become: true
+      tags: deploy
+
+    - name: Создание файла .env
+      ansible.builtin.template:
+        src: ./templates/.env.example.j2
+        dest: "{{ project_directory }}/.env"
+        mode: "0644"
+      become: true
+      tags: deploy
+
+    - name: Запуск проекта
+      community.docker.docker_compose_v2:
+        project_src: "{{ project_directory }}"
+        files:
+          - compose.yml
+        state: present
+      become: true
+      tags: deploy
+
+    - name: Получить информацию о контейнере
+      community.docker.docker_container_info:
+        name: project-redmine-1
+      register: redmine_container_info
+      tags: deploy
+
+    - name: Проверить версию приложения
+      ansible.builtin.assert:
+        that:
+          - >-
+            redmine_container_info.container.Config.Labels.appRelease == app_release
+        fail_msg: "Версия запущенного контейнера не совпадает с ожидаемой"
+        success_msg: "Версия приложения соответствует ожидаемой"
+      tags: deploy
+
+  post_tasks:
+  - name: Проверка доступности приложения
+    ansible.builtin.uri:
+      url: "{{ app_url }}/login"
+      method: GET
+      status_code: 200
+      timeout: 10
+    delegate_to: localhost
+    become: false
+    run_once: true
+    register: app_check_result
+    until: app_check_result.status == 200
+    retries: 10
+    delay: 5
+    tags: deploy
