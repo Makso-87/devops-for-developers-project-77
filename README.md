@@ -66,6 +66,14 @@ make tf-plan
 ```bash
 make tf-apply
 ```
+#### Удаление созданной инфраструктуры
+```bash
+make tf-destroy
+```
+#### Проверка состояния инфраструктуры
+```bash
+make tf-state
+```
 #### Подготовка данных для Ansible на основе созданной Terraform инфраструктуры
 ```bash
 make data-deploy
@@ -103,6 +111,54 @@ make decrypt-vars ARGS='./ansible/group_vars/all/vault.yml'
 make edit-vault
 ```
 
+## Порядок развертывания приложения
+1. Установить зависимости Ansible 
+```bash 
+make install-deps
+```
+2. Получить токен Yandex Cloud 
+```bash
+make token
+```
+3. Генерация переменных Terraform 
+```bash
+make gen-tf-vars
+```
+4. Инициализация Terraform с установкой зависимостей 
+```bash
+make tf-init
+```
+5. Разворачивание инфраструктуры 
+```bash
+make tf-apply
+```
+6. Генерация значения переменных для развертывания приложения с Ansible 
+```bash
+make data-deploy
+```
+7. Подготовка серверов 
+```bash
+make prepare
+```
+8. Развертывание приложения на серверах 
+```bash
+make deploy
+```
+9. Проверка доступности приложения 
+```bash
+make check https://maksodas.ru/
+```
+
+## Порядок удаления инфраструктуры
+1. Удалить инфраструктуру
+```bash 
+make tf-destroy
+```
+2. Проверить состояние инфраструктуры
+```bash
+make tf-state
+```
+3. Удалить бакет и другие ресурсы облака, созданные через консоль Yandex Cloud, а не с помощью Terraform
 
 ## Использование
 

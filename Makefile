@@ -31,6 +31,12 @@ tf-plan:
 tf-apply:
 	cd terraform && terraform apply
 
+tf-destroy:
+	cd terraform && terraform destroy
+
+tf-state:
+	cd terraform && terraform state list
+
 data-deploy:
 	ansible-playbook ./ansible/create-inventory.yml --vault-password-file ./ansible/.vault-password
 
