@@ -34,3 +34,12 @@
           database_port: "{{ terraform_outputs.database_port.value }}"
           database_name: "{{ terraform_outputs.database_name.value }}"
           database_username: "{{ terraform_outputs.database_username.value }}"
+
+    - name: Генерация переменной для сервиса мониторинга Datadog
+      ansible.builtin.copy:
+        dest: "./group_vars/webservers/monitoring.yml"
+        content: "{{ infrastructure_vars | to_nice_yaml }}"
+        mode: "0600"
+      vars:
+        infrastructure_vars:
+          datadog_monitor_id: "{{ terraform_outputs.datadog_monitor_id.value }}"

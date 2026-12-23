@@ -1,6 +1,6 @@
 services:
   redmine:
-    image: redmine:7
+    image: redmine:${REDMINE_VERSION}
     restart: always
     ports:
       - ${APP_PORT}:3000
@@ -10,5 +10,6 @@ services:
       REDMINE_DB_USERNAME: ${DATABASE_USERNAME}
       REDMINE_DB_PASSWORD: ${DATABASE_PASSWORD}
       REDMINE_DB_DATABASE: ${DATABASE_NAME}
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE}
     labels:
       appRelease: ${APP_RELEASE}

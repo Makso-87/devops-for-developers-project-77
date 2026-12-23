@@ -2,6 +2,14 @@ variable "yc_iam_token" {
   sensitive = true
 }
 
+variable "datadog_api_key" {
+  sensitive = true
+}
+
+variable "datadog_application_key" {
+  sensitive = true
+}
+
 variable "folder_id" {}
 variable "vm_image_id" {}
 

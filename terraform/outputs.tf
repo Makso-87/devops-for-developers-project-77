@@ -33,3 +33,7 @@ output "webservers" {
       server.name => server.network_interface[0].nat_ip_address
   }
 }
+
+output "datadog_monitor_id" {
+  value = datadog_synthetics_test.redmine_availability.monitor_id
+}

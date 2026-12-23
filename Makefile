@@ -23,13 +23,13 @@ gen-tf-vars:
 	 ansible-playbook ./ansible/create-terraform-vars-files.yml --vault-password-file ./ansible/.vault-password
 
 tf-init:
-	cd terraform && terraform init -backend-config=./terraform/backend.hc
+	cd terraform && terraform init -backend-config=backend.hcl
 
 tf-plan:
 	cd terraform && terraform plan
 
 tf-apply:
-	cd terraform && terraform plan
+	cd terraform && terraform apply
 
 data-deploy:
 	ansible-playbook ./ansible/create-inventory.yml --vault-password-file ./ansible/.vault-password
