@@ -38,57 +38,33 @@ cd devops-for-developers-project-77
 
 ## Команды
 
-#### Установка зависимостей  
-```bash
-make install-deps
-```
-#### Запуск приложения локально
-```bash
-make run
-```
-#### Обновление токена Yandex Cloud
+#### Обновление токена Yandex Cloud и генерация файлов с переменными Terraform
 ```bash
 make token
 ```
-#### Генерация файлов с переменными Terraform
+#### Обновление токена Yandex Cloud, установка зависимостей Ansible и инициализация Terraform
 ```bash
-make gen-tf-vars
-```
-#### Инициализация Terraform
-```bash
-make tf-init
+make init
 ```
 #### Подготовка плана Terraform
 ```bash
-make tf-plan
+make plan
 ```
 #### Применение плана Terraform и создание инфраструктуры в облаке Yandex Cloud
 ```bash
-make tf-apply
-```
-#### Удаление созданной инфраструктуры
-```bash
-make tf-destroy
-```
-#### Проверка состояния инфраструктуры
-```bash
-make tf-state
-```
-#### Подготовка данных для Ansible на основе созданной Terraform инфраструктуры
-```bash
-make data-deploy
-```
-#### Установка на серверах компонентов, необходимых для запуска приложения  
-```bash
-make prepare
+make provision
 ```
 #### Развертывание и запуск приложения на серверах
 ```bash
 make deploy
 ```
-#### Проверка работоспособности приложения снаружи через http
+#### Выполнение всех шагов развертывания последовательно
 ```bash
-make check <APP_URL>
+make setup
+```
+#### Уничтожение всей инфраструктуры
+```bash
+make destroy
 ```
 #### Шифрование файлов, по умолчанию шифрует все файлы по адресу ./ansible/host_vars/localhost/*.yml, принимает произвольный адрес в ARGS
 ```bash
@@ -96,7 +72,7 @@ make encrypt-vars
 ```
 ###### Пример с аргументами
 ```bash
-make encrypt-vars ARGS='./ansible/group_vars/all/vault.yml'
+make encrypt-vars ARGS='./group_vars/all/vault.yml'
 ```
 #### Расшифровка файлов, по умолчанию дешифрует все файлы по адресу ./ansible/host_vars/localhost/*.yml, принимает произвольный адрес в ARGS
 ```bash
@@ -104,7 +80,7 @@ make decrypt-vars
 ```
 ###### Пример с аргументами
 ```bash
-make decrypt-vars ARGS='./ansible/group_vars/all/vault.yml'
+make decrypt-vars ARGS='./group_vars/all/vault.yml'
 ```
 #### Редактирование зашифрованного файла vault.yml
 ```bash
@@ -112,41 +88,17 @@ make edit-vault
 ```
 
 ## Порядок развертывания приложения
-1. Установить зависимости Ansible 
+1. Обновить токен Yandex Cloud, сгенерировать переменные Terraform, установить зависимости Ansible и инициализировать Terraform
 ```bash 
-make install-deps
+make init
 ```
-2. Получить токен Yandex Cloud 
+2. Развернуть инфраструктуру 
 ```bash
-make token
+make provision
 ```
-3. Генерация переменных Terraform 
-```bash
-make gen-tf-vars
-```
-4. Инициализация Terraform с установкой зависимостей 
-```bash
-make tf-init
-```
-5. Разворачивание инфраструктуры 
-```bash
-make tf-apply
-```
-6. Генерация значения переменных для развертывания приложения с Ansible 
-```bash
-make data-deploy
-```
-7. Подготовка серверов 
-```bash
-make prepare
-```
-8. Развертывание приложения на серверах 
+3. Развернуть приложение на серверах 
 ```bash
 make deploy
-```
-9. Проверка доступности приложения 
-```bash
-make check https://maksodas.ru/
 ```
 
 ## Порядок удаления инфраструктуры

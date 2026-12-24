@@ -1,54 +1,35 @@
-$ARGS=
-
-install-deps:
-	- ansible-galaxy role install -r ./ansible/requirements.yml
-	- ansible-galaxy collection install -r ./ansible/requirements.yml
-
 token:
-	@umask 077; \
-	token=$$(yc iam create-token) && \
-	printf 'vault_yc_iam_token: "%s"\n' "$$token" > ./ansible/host_vars/localhost/ycIamToken.yml
-	ansible-vault encrypt ./ansible/host_vars/localhost/ycIamToken.yml --vault-password-file ./ansible/.vault-password
+	$(MAKE) -C ansible token
+	$(MAKE) -C ansible gen-tf-vars
 
-encrypt-vars:
-	ansible-vault encrypt $(if $(strip $(ARGS)),$(ARGS), ./ansible/host_vars/localhost/*.yml) --vault-password-file ./ansible/.vault-password
+init:
+	$(MAKE) token
+	$(MAKE) -C ansible install-deps
+	$(MAKE) -C terraform init
 
-decrypt-vars:
-	ansible-vault decrypt $(if $(strip $(ARGS)),$(ARGS), ./ansible/host_vars/localhost/*.yml) --vault-password-file ./ansible/.vault-password
+plan:
+	$(MAKE) -C terraform plan
 
-edit-vault:
-	ansible-vault edit $(if $(strip $(ARGS)),$(ARGS), ./ansible/group_vars/all/vault.yml)
-
-gen-tf-vars:
-	 ansible-playbook ./ansible/create-terraform-vars-files.yml --vault-password-file ./ansible/.vault-password
-
-tf-init:
-	cd terraform && terraform init -backend-config=backend.hcl
-
-tf-plan:
-	cd terraform && terraform plan
-
-tf-apply:
-	cd terraform && terraform apply
-
-tf-destroy:
-	cd terraform && terraform destroy
-
-tf-state:
-	cd terraform && terraform state list
-
-data-deploy:
-	ansible-playbook ./ansible/create-inventory.yml --vault-password-file ./ansible/.vault-password
-
-prepare:
-	ansible-playbook ./ansible/playbook.yml -i ./ansible/inventory.ini --vault-password-file ./ansible/.vault-password -t setup $(ARGS)
+provision:
+	$(MAKE) -C terraform apply
 
 deploy:
-	ansible-playbook ./ansible/playbook.yml -i ./ansible/inventory.ini --vault-password-file ./ansible/.vault-password -t deploy $(ARGS)
+	$(MAKE) -C ansible deploy
 
-run:
-	docker compose up -d $(ARGS)
+setup:
+	$(MAKE) init
+	$(MAKE) provision
+	$(MAKE) deploy
 
-check:
-	@test -n "$(APP_URL)" || { echo "Ошибка: укажи APP_URL, например make check APP_URL=https://example.com"; exit 2; }
-	bash scripts/check-release.sh "$(APP_URL)"
+destroy:
+	$(MAKE) -C terraform destroy
+	$(MAKE) -C terraform state
+
+encrypt-vars:
+	$(MAKE) -C ansible encrypt-vars
+
+decrypt-vars:
+	$(MAKE) -C ansible decrypt-vars
+
+edit-vault:
+	$(MAKE) -C ansible edit-vault
