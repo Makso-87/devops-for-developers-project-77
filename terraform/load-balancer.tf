@@ -2,7 +2,7 @@ resource "yandex_vpc_address" "terraform-project-balancer-ip" {
   name = "terraform-project-balancer-ip"
 
   external_ipv4_address {
-    zone_id = "ru-central1-d"
+    zone_id = var.main-zone
   }
 }
 
@@ -56,7 +56,7 @@ resource "yandex_alb_load_balancer" "application-load-balancer" {
 
   allocation_policy {
     location {
-      zone_id   = "ru-central1-d"
+      zone_id   = var.main-zone
       subnet_id = yandex_vpc_subnet.main.id
     }
   }

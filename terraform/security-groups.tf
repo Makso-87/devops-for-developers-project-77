@@ -11,7 +11,7 @@ resource "yandex_vpc_security_group" "vm-security-group" {
   ingress {
     protocol       = "TCP"
     description    = "Правило виртуальных машин для SSH"
-    v4_cidr_blocks = ["0.0.0.0/0"]
+    v4_cidr_blocks = [var.cidr_all]
     port           = 22
   }
 
@@ -25,7 +25,7 @@ resource "yandex_vpc_security_group" "vm-security-group" {
   egress {
     protocol       = "ANY"
     description    = "Правило исходящего трафика для виртуальных машин"
-    v4_cidr_blocks = ["0.0.0.0/0"]
+    v4_cidr_blocks = [var.cidr_all]
   }
 }
 
@@ -42,14 +42,14 @@ resource "yandex_vpc_security_group" "balancer-security-group" {
   ingress {
     protocol       = "TCP"
     description    = "Правило для балансера HTTP"
-    v4_cidr_blocks = ["0.0.0.0/0"]
+    v4_cidr_blocks = [var.cidr_all]
     port           = 80
   }
 
   ingress {
     protocol       = "TCP"
     description    = "Правило для балансера HTTPS"
-    v4_cidr_blocks = ["0.0.0.0/0"]
+    v4_cidr_blocks = [var.cidr_all]
     port           = 443
   }
 
@@ -63,14 +63,14 @@ resource "yandex_vpc_security_group" "balancer-security-group" {
   ingress {
     protocol       = "TCP"
     description    = "Правило балансера для 3000 порта"
-    v4_cidr_blocks = ["0.0.0.0/0"]
+    v4_cidr_blocks = [var.cidr_all]
     port           = 3000
   }
 
   egress {
     protocol       = "ANY"
     description    = "Правило исходящего трафика для балансера"
-    v4_cidr_blocks = ["0.0.0.0/0"]
+    v4_cidr_blocks = [var.cidr_all]
   }
 }
 

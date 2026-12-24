@@ -13,7 +13,7 @@ terraform {
 }
 
 provider "yandex" {
-  zone  = "ru-central1-d"
+  zone  = var.main-zone
   token = var.yc_iam_token
   folder_id = var.folder_id
 }

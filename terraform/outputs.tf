@@ -1,6 +1,6 @@
 output "database_password" {
   description = "Auto-generated password for the RDS database instance"
-  value       = yandex_mdb_postgresql_user.pg-cluster-user-password.password
+  value       = yandex_mdb_postgresql_user.db_users[1].password
   sensitive   = true
 }
 
@@ -26,10 +26,7 @@ output "balancer_ip" {
 
 output "webservers" {
   value = {
-      for server_name, server in [
-        yandex_compute_instance.vm-1,
-        yandex_compute_instance.vm-2
-      ] :
+      for server_name, server in yandex_compute_instance.vms :
       server.name => server.network_interface[0].nat_ip_address
   }
 }
