@@ -6,8 +6,8 @@ resource "yandex_alb_target_group" "main" {
     subnet_id = yandex_vpc_subnet.main.id
   }
 
-  # target {
-  #   ip_address = yandex_compute_instance.vm-2.network_interface.0.ip_address
-  #   subnet_id = yandex_vpc_subnet.main.id
-  # }
+  target {
+    ip_address = yandex_compute_instance.vm-2.network_interface.0.ip_address
+    subnet_id = yandex_vpc_subnet.main.id
+  }
 }
