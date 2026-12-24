@@ -26,11 +26,11 @@ resource "yandex_compute_instance" "vms" {
   platform_id = "standard-v3"
   zone        = var.main-zone
   description = "Виртуальна машина №${each.key} для проекта на Terraform"
+  allow_stopping_for_update = true
 
   resources {
-    core_fraction = 20
     cores  = 2
-    memory = 1
+    memory = 2
   }
 
   boot_disk {

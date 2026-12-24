@@ -1,23 +1,9 @@
-output "database_password" {
-  description = "Auto-generated password for the RDS database instance"
-  value       = yandex_mdb_postgresql_user.db_users[1].password
-  sensitive   = true
-}
-
 output "database_host" {
   value = yandex_mdb_postgresql_cluster.terraform-project-pg-cluster.host[0].fqdn
 }
 
 output "database_port" {
   value = one(yandex_vpc_security_group.db-security-group.ingress).port
-}
-
-output "database_name" {
-  value = yandex_mdb_postgresql_database.terraform-project-db.name
-}
-
-output "database_username" {
-  value = yandex_mdb_postgresql_database.terraform-project-db.owner
 }
 
 output "balancer_ip" {

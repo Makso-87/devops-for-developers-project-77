@@ -39,7 +39,7 @@ resource "yandex_mdb_postgresql_cluster" "terraform-project-pg-cluster" {
 
 resource "yandex_mdb_postgresql_database" "terraform-project-db" {
   cluster_id = yandex_mdb_postgresql_cluster.terraform-project-pg-cluster.id
-  name       = "terraform-project-db"
+  name       = var.db_name
   owner      = yandex_mdb_postgresql_user.db_users[1].name
 }
 

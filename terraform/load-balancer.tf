@@ -17,8 +17,10 @@ resource "yandex_alb_backend_group" "terraform-project-backend-group" {
     target_group_ids = [yandex_alb_target_group.main.id]
 
     healthcheck {
-      timeout  = "10s"
-      interval = "2s"
+      timeout  = "2s"
+      interval = "3s"
+      healthy_threshold = 2
+      unhealthy_threshold = 3
       healthcheck_port = 3000
       http_healthcheck {
         path = "/login"

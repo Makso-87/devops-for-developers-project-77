@@ -1,3 +1,3 @@
-bucket = {{ bucket | to_json }}
-access_key = {{ access_key | to_json }}
-secret_key = {{ secret_key | to_json }}
+bucket = {{ s3_state_bucket | to_json }}
+access_key = {{ s3_state_access_key | to_json }}
+secret_key = {{ s3_state_secret_key | to_json }}

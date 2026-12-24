@@ -17,7 +17,7 @@ decrypt-vars:
 	ansible-vault decrypt $(if $(strip $(ARGS)),$(ARGS), ./ansible/host_vars/localhost/*.yml) --vault-password-file ./ansible/.vault-password
 
 edit-vault:
-	ansible-vault edit $(if $(strip $(ARGS)),$(ARGS), ./ansible/group_vars/webservers/vault.yml)
+	ansible-vault edit $(if $(strip $(ARGS)),$(ARGS), ./ansible/group_vars/all/vault.yml)
 
 gen-tf-vars:
 	 ansible-playbook ./ansible/create-terraform-vars-files.yml --vault-password-file ./ansible/.vault-password

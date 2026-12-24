@@ -32,8 +32,6 @@
         infrastructure_vars:
           database_host: "{{ terraform_outputs.database_host.value }}"
           database_port: "{{ terraform_outputs.database_port.value }}"
-          database_name: "{{ terraform_outputs.database_name.value }}"
-          database_username: "{{ terraform_outputs.database_username.value }}"
 
     - name: Генерация переменной для сервиса мониторинга Datadog
       ansible.builtin.copy:

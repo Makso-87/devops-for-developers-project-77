@@ -1,4 +1,2 @@
 database_host: rc1d-84nvcuns1tm6qvd8.mdb.yandexcloud.net
-database_name: terraform-project-db
 database_port: 6432
-database_username: makso

@@ -31,10 +31,14 @@ variable "vm_user" {
   default     = "makso"
 }
 
+variable "db_name" {
+  description = "Имя создаваемой базы данных"
+  type        = string
+}
+
 variable "db_user" {
   description = "Логин пользователя создаваемой базы данных"
   type        = string
-  default     = "makso"
 }
 
 variable "db_password" {
